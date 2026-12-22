@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Letter from Hortence | Soleilune</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap');
+  :root { --ink:#493629; --paper:#ead9b5; --paper-light:#f5e9ce; --rose:#a64e62; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:36px 18px; color:#eadfc9;
+    background:radial-gradient(ellipse at 50% 30%,#493a32 0%,#211b1a 65%,#100e0e 100%); font-family:'Cormorant Garamond',serif; }
+  .scene { width:min(760px,100%); text-align:center; }
+  .eyebrow { letter-spacing:.28em; text-transform:uppercase; font-size:11px; color:#c8ae83; margin-bottom:24px; }
+  .hint { color:#cdbb9d; font-style:italic; font-size:18px; margin:22px 0 0; }
+  .letter-wrap { perspective:1400px; min-height:490px; display:grid; place-items:center; }
+  .envelope { position:relative; width:min(560px,94vw); height:360px; cursor:pointer; border:1px solid #b99b6c; border-radius:3px;
+    background:linear-gradient(135deg,#c9ad7c,#e4d0a5 48%,#b99868); box-shadow:0 25px 70px #0009, inset 0 0 45px #76542c55; transition:opacity .6s, transform .8s; }
+  .envelope:before { content:""; position:absolute; inset:12px; border:1px solid #8c6c43aa; }
+  .flap { position:absolute; inset:0; background:linear-gradient(145deg,#e8d5aa,#c6a879); clip-path:polygon(0 0,100% 0,50% 62%); transform-origin:top; transition:transform 1s ease; z-index:3; filter:drop-shadow(0 4px 3px #65492d55); }
+  .seal { position:absolute; z-index:4; left:50%; top:51%; transform:translate(-50%,-50%); width:88px;height:88px;border-radius:50%; display:grid;place-items:center;
+    background:radial-gradient(circle at 34% 27%,#fff0c8 0%,#e8cf96 28%,#c6a568 72%,#a9864d 100%);
+    border:2px solid #f0dcae; box-shadow:0 5px 12px #4a392588, inset 0 2px 5px #fff6d888, inset 0 -5px 9px #80602c66;
+    color:#fff8e7; transition:opacity .5s; }
+  .seal:before { content:""; position:absolute; inset:5px; border:1px solid #fff1ceaa; border-radius:50%; box-shadow:0 0 0 2px #a9874b44; }
+  .seal:after { content:""; position:absolute; inset:10px; border:1px dotted #fff4d488; border-radius:50%; pointer-events:none; }
+  .seal svg { width:59px; height:59px; filter:drop-shadow(1px 2px 1px #80602c88); }
+  .seal svg path, .seal svg circle { stroke:#fff8e8; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+  .seal svg .petal-fill { fill:#fff5df; stroke:#fffaf0; }
+  .envelope-label { position:absolute; bottom:36px; width:100%; color:#5c422d; font-family:'Great Vibes',cursive; font-size:36px; }
+  .letter { display:none; position:relative; width:min(650px,94vw); max-height:75vh; overflow:auto; padding:clamp(28px,6vw,58px); text-align:left; color:var(--ink);
+    background:
+      radial-gradient(ellipse at 50% 40%, #f7edda 0%, #efe1c3 54%, #ddc69d 100%),
+      repeating-linear-gradient(2deg, transparent 0 5px, #8b704c08 5.5px 6px),
+      repeating-linear-gradient(91deg, transparent 0 9px, #ffffff12 9.5px 10px);
+    border:1px solid #a98a5d;
+    border-radius:1.4% 1.1% 1.8% 1.2% / 1.1% 1.6% 1.2% 1.8%;
+    box-shadow:0 22px 65px #000b,inset 0 0 55px #9c754044,inset 0 0 12px #8b663b33;
+    transform:rotateX(8deg) scale(.92); opacity:0; }
+  .letter { background-blend-mode:normal, multiply, screen; }
+  .letter:before { box-shadow:inset 0 0 22px #9a754333; }
+  .letter:before { content:""; position:absolute; inset:10px; border:1px solid #a98a5d88; pointer-events:none; z-index:2; }
+  /* A very faint House d’Aurelune moonrose watermark beneath the handwriting. */
+  .letter:after { content:""; position:absolute; width:min(330px,68%); aspect-ratio:1; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:0; opacity:.105;
+    background-repeat:no-repeat; background-position:center; background-size:contain;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%238b704c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='150' cy='150' r='126'/%3E%3Ccircle cx='150' cy='150' r='113' stroke-width='1.5' stroke-dasharray='2 10'/%3E%3Cpath d='M177 57a91 91 0 1 0 67 130a77 77 0 0 1-67-130Z'/%3E%3Cpath d='M150 90c-13-24-43-15-39 8c-25-5-34 25-12 37c-17 19 2 43 25 33c8 25 38 22 42-4c24 8 42-18 24-36c16-20-5-42-28-30c-1-5-5-8-12-8Z'/%3E%3Cpath d='M150 103c-8 13-11 28 0 43c11-15 8-30 0-43Zm-37 19c15 1 26 8 34 22c-17 4-29-4-34-22Zm74 0c-15 1-26 8-34 22c17 4 29-4 34-22Zm-58 48c12-9 27-11 42-4c-9 15-24 18-42 4Z'/%3E%3Cpath d='M83 90l5 13 13 5-13 5-5 13-5-13-13-5 13-5 5-13Zm135 89l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .letter > * { position:relative; z-index:1; }
+
+  .letter.ink-writing .ink-line { opacity:0; filter:blur(2.2px); transform:translateY(3px); }
+  .letter.ink-writing .ink-line.ink-visible { animation:inkBloom .85s ease-out forwards; animation-delay:var(--ink-delay,0ms); }
+  @keyframes inkBloom { 0% { opacity:0; filter:blur(2.2px); } 55% { opacity:.78; filter:blur(.55px); } 100% { opacity:1; filter:blur(0); transform:translateY(0); } }
+  @media (prefers-reduced-motion:reduce) {
+    .letter.ink-writing .ink-line { opacity:1; filter:none; transform:none; }
+    .letter.ink-writing .ink-line.ink-visible { animation:none; }
+  }
+
+  .letter.open { display:block; animation:unfold 1.15s cubic-bezier(.2,.75,.2,1) forwards; }
+  @keyframes unfold { to { transform:rotateX(0) scale(1); opacity:1; } }
+  .letter h1 { font-family:'Great Vibes',cursive; font-weight:400; font-size:clamp(30px,5vw,43px); margin:0 0 22px; color:#684635; }
+  .letter p { font-family:'Caveat',cursive; font-size:23px; font-weight:400; line-height:1.43; letter-spacing:.01em; margin:0 0 16px; color:#59402f; }
+  .letter .signature { font-family:'Caveat',cursive; font-size:25px; font-weight:600; line-height:1.38; }
+  .letter .ps { font-family:'Caveat',cursive; font-size:22px!important; }
+  .signature { font-weight:600; margin-top:25px!important; }
+  .ps { font-style:italic; font-size:17px!important; margin-top:22px!important; padding-top:16px; border-top:1px solid #9d795566; }
+  .petal { position:fixed; z-index:10; top:42%; left:50%; width:23px;height:34px; opacity:0; pointer-events:none;
+    background:linear-gradient(145deg,#d98b9a,#9d4057 75%); border-radius:80% 10% 75% 20%; transform:rotate(35deg); box-shadow:0 2px 5px #0004; }
+  .petal.fall { animation:petalFall 4.8s ease-in forwards; }
+  @keyframes petalFall { 0%{opacity:0;transform:translate(0,-20px) rotate(35deg)} 12%{opacity:1} 45%{transform:translate(95px,190px) rotate(210deg)} 75%{transform:translate(-55px,360px) rotate(390deg)} 100%{opacity:.9;transform:translate(25px,520px) rotate(560deg)} }
+  .replay { display:none; margin:22px auto 0; border:1px solid #c8ae83; color:#eadfc9; background:transparent; padding:10px 20px; border-radius:2px; font:16px 'Cormorant Garamond',serif; cursor:pointer; }
+  .replay:hover { background:#ffffff12; }
+  @media(max-width:520px){ .letter-wrap{min-height:420px}.envelope{height:280px}.letter p{font-size:21px}.letter .signature{font-size:23px}.letter .ps{font-size:20px!important}.letter{max-height:78vh} }
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="eyebrow">The Royal Archives of Soleilune</div>
+  <div class="letter-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Hortence's letter">
+      <div class="flap"></div><div class="seal" aria-label="Ivory moonrose pressed into pale gold wax">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <!-- Crescent moon: the heraldic mark of House d'Aurelune -->
+          <path d="M43 10 C29 12 21 24 24 37 C27 49 40 55 51 49 C43 49 35 42 34 32 C33 22 37 15 43 10Z" class="petal-fill" />
+          <!-- tiny celestial points -->
+          <path d="M16 17 L17.5 21 L21 22.5 L17.5 24 L16 28 L14.5 24 L11 22.5 L14.5 21Z" class="petal-fill" />
+          <path d="M48 8 L49 10.5 L51.5 11.5 L49 12.5 L48 15 L47 12.5 L44.5 11.5 L47 10.5Z" class="petal-fill" />
+          <!-- moonrose stem and leaves -->
+          <path d="M30 51 C30 44 31 38 33 32" />
+          <path d="M30.5 45 C24 39 19 41 18 46 C23 49 27 48 30.5 45Z" class="petal-fill" />
+          <path d="M31 47 C37 41 42 43 44 47 C39 51 35 50 31 47Z" class="petal-fill" />
+          <!-- layered ivory rose -->
+          <path d="M33 34 C25 31 22 24 27 19 C31 20 34 25 33 34Z" class="petal-fill" />
+          <path d="M33 34 C29 25 33 17 40 17 C43 23 40 30 33 34Z" class="petal-fill" />
+          <path d="M33 34 C37 25 45 24 49 30 C46 36 39 38 33 34Z" class="petal-fill" />
+          <path d="M33 34 C43 34 47 41 42 47 C36 46 32 41 33 34Z" class="petal-fill" />
+          <path d="M33 34 C27 42 20 42 17 36 C21 30 27 29 33 34Z" class="petal-fill" />
+          <path d="M33 27 C29 29 29 35 34 38 C39 35 38 29 33 27Z" class="petal-fill" />
+          <circle cx="33" cy="33" r="2" fill="#c9a96d" stroke="#fffaf0" stroke-width="1" />
+        </svg>
+      </div>
+      <div class="envelope-label">For my dearest friend</div>
+    </div>
+    <article class="letter" id="letter" aria-label="Letter from Hortence Laurent d'Aurelune">
+      <h1>To My Dearest Friend,</h1>
+      <p>I have decided that when I am older, I shall have a garden entirely of my own. Not one of the little gardens the servants tend behind the western walls, but a proper garden, with marble fountains and stone pathways and enough moonroses to fill every vase in the palace. Mother says that such a garden would require an unreasonable number of gardeners. I told her that I would simply learn to tend the flowers myself. She laughed. I do not think she believes me. The gardens have been especially lovely this season.</p>
+      <p>Yesterday, Father allowed me to accompany him through the eastern courtyard before the evening performances. The musicians were practicing beneath the great arches, and I could hear their instruments even after we had passed through the gates. I asked Father why there was always music in Soleilune. He told me that a kingdom without music was a kingdom that had forgotten how to listen. I thought that sounded terribly sad. So I promised him I would never forget.</p>
+      <p>There was something strange about yesterday, however. When we passed the council chambers, I noticed several unfamiliar men standing outside the doors. They wore dark cloaks despite the warmth, and none of them bowed when Father approached. I thought this terribly rude. Father did not seem to notice. Or perhaps he merely pretended not to.</p>
+      <p>Later that evening, Mother told me I was not to wander beyond the eastern gardens without permission. When I asked why, she said there had been disagreements among the great houses. I do not understand what there is to disagree about. The gardens belong to everyone. At least, I believe they ought to.</p>
+      <p>I asked Father whether the disagreements would spoil the Festival of Voices. He assured me they would not. But he did not smile when he said it. I hope he is right.</p>
+      <p>I have been practicing the song we are to perform at the festival, though my instructor insists I hurry through the final verse. She says I must learn patience. I think patience is a very inconvenient lesson. Still, I shall practice.</p>
+      <p>And when you return to Soleilune, we shall visit the gardens together. I will show you the fountain where the moonroses bloom, and perhaps we can convince the kitchen staff to give us honey cakes before supper. Please come soon. There is so much I wish to tell you.</p>
+      <p class="signature">With all my affection,<br><strong>Hortence Laurent d'Aurelune</strong></p>
+      <p class="ps">P.S. I have pressed a moonrose between these pages for you. Please be careful when opening the letter. Mother says its petals are terribly delicate.</p>
+    </article>
+  </div>
+  <div class="hint" id="hint">A letter has waited here for you. Click the seal to open it.</div>
+  <button class="replay" id="replay">Close letter &amp; return to envelope</button>
+</main>
+<div class="petal" id="petal" aria-hidden="true"></div>
+<script>
+ const envelope=document.getElementById('envelope');
+ const letter=document.getElementById('letter');
+ const petal=document.getElementById('petal');
+ const hint=document.getElementById('hint');
+ const replay=document.getElementById('replay');
+ let opened=false;
+ function openLetter(){
+   if(opened) return; opened=true;
+   envelope.style.opacity='0'; envelope.style.transform='translateY(20px) scale(.96)';
+   setTimeout(()=>{
+     envelope.style.display='none';
+     letter.classList.add('open','ink-writing');
+     const inkLines=[...letter.querySelectorAll('h1, p')];
+     inkLines.forEach((line,index)=>{
+       line.classList.add('ink-line');
+       line.style.setProperty('--ink-delay',`${index*360}ms`);
+       setTimeout(()=>line.classList.add('ink-visible'),1150+index*360);
+     });
+   },450);
+   hint.textContent='The ink slowly gathers on the page…';
+   setTimeout(()=>petal.classList.add('fall'),1450);
+   setTimeout(()=>{replay.style.display='block';hint.textContent='A little piece of Soleilune, kept safe for you.';},5700);
+ }
+ function reset(){
+   opened=false;
+   letter.classList.remove('open','ink-writing');
+   letter.querySelectorAll('.ink-line').forEach(line=>{
+     line.classList.remove('ink-line','ink-visible');
+     line.style.removeProperty('--ink-delay');
+   });
+   letter.style.display='';
+   envelope.style.display='block';
+   envelope.style.opacity='1';
+   envelope.style.transform='';
+   petal.classList.remove('fall');
+   void petal.offsetWidth;
+   hint.textContent='A letter has waited here for you. Click the seal to open it.';
+   replay.style.display='none';
+ }
+ envelope.addEventListener('click',openLetter);
+ envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+ replay.addEventListener('click',reset);
+</script>
+</body>
+</html>
